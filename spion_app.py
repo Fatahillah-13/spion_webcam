@@ -279,6 +279,7 @@ class MirrorCamWidget(QWidget):
         if self.mini_mode:
             # Hide camera selector row to save space
             self.top_row_widget.setVisible(False)
+            self.controls_widget.setVisible(False)
 
             # Compact buttons
             for b in (self.btn_toggle_cam, self.btn_toggle_mode, self.btn_always_on_top, self.btn_exit):
@@ -287,14 +288,15 @@ class MirrorCamWidget(QWidget):
 
             # Tighter margins
             layout = self.layout()
-            layout.setContentsMargins(6, 6, 6, 6)
-            layout.setSpacing(6)
+            layout.setContentsMargins(4, 4, 4, 4)
+            layout.setSpacing(4)
 
             # Make controls row smaller visually
             self.controls_widget.setStyleSheet("")
 
         else:
             self.top_row_widget.setVisible(True)
+            self.controls_widget.setVisible(True)
 
             for b in (self.btn_toggle_cam, self.btn_toggle_mode, self.btn_always_on_top, self.btn_exit):
                 b.setFixedHeight(0)  # reset
